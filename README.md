@@ -50,6 +50,6 @@ Kurz: Ansible richtet die Umgebung ein; die Erstinstallation des Betriebssystems
 
 ## English (additional)
 
-Status: planned (skeleton, first commit). See the German section above for scope and evidence criteria; the English summary follows the same structure (scope, CI stages, evidence criteria before any v1 claim).
+Status: roles + Molecule (generic) implemented and CI-verified (GitHub run 52551938921, local GitLab pipeline 11); hardware-bound roles to verify live on JP6. See the German section above.
 
 Scope split: JetPack bootstrap (Phase 0, separate) vs. Ansible configuration (Phase 1, this repo).
