@@ -1,0 +1,8 @@
+---
+network_net_mode: dhcp
+network_static_ip: 192.0.2.21/24
+network_static_gateway: 192.0.2.1
+network_dns_servers: [192.0.2.1]
+cv_stack_python_packages:
+  - opencv-python-headless
+  - onnxruntime

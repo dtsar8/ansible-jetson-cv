@@ -1,6 +1,6 @@
 # ansible-jetson-cv
 
-Status: geplant (Skelett, erster Commit).
+Status: Rollen und Molecule (generische Rollen) umgesetzt; hardwaregebundene Rollen lint-/syntax-geprüft, Live-Verifikation auf der JP6-Platine ausstehend.
 
 Ansible-Profil für Jetson Orin Nano unter JP5/JP6: Netzwerk (DHCP/statisch), Docker + NVIDIA-Runtime, CV-Stack (OpenCV, gepinnte ONNX Runtime), GPU-Smoke-Test.
 
@@ -8,7 +8,32 @@ Demo-Ziel: Anwesenheitszählung auf aufgezeichnetem Testvideo (keine Gesichtserk
 
 Nacheiskriterien für v1: Lint/Syntax in CI, --check/Apply-Log auf JP6-Platine, CV-Smoke-Ausgabe.
 
-Das Demo beginnt mit simulierten Knoten in Docker; echte Raspberry-Pi-Knoten folgen später.
+## Schnellstart
+
+```bash
+python3 -m venv .venv && . .venv/bin/activate
+make setup
+# Inventar-Adressen (192.0.2.21/22, RFC-5737-Beispiele) durch die echten Platinen ersetzen
+make syntax
+make molecule   # generische Rollen in Docker; braucht laufenden Docker-Daemon
+ansible-playbook --check -i inventories/dev/hosts.ini site.yml  # Live-Check nur auf der echten Platine sinnvoll
+```
+
+## Glossar: JP5 und JP6
+
+| Begriff | Bedeutung | Erkennung |
+|---|---|---|
+| JP5 | JetPack 5, L4T R35.x | `/etc/nv_tegra_release` Major `35` |
+| JP6 | JetPack 6, L4T R36.x | `/etc/nv_tegra_release` Major `36` |
+
+Inventargruppen: `jetson_jp5`, `jetson_jp6` (Major per `group_vars/jetson_jp*.yml` erzwungen, wenn gesetzt).
+Die v1-Evidenz (Live-Check) ist für die JP6-Platine vorgesehen; eine JP5-Platine ist dafür nicht erforderlich.
+
+## Herkunft und Sync der Rollen
+
+`network` und `monitoring` sind aus `ansible-building-fleet` portiert (abweichende Dateinamen/IPs, Monitoring ohne Collector-Konfig). Bugfixes werden in beiden Repos nachgezogen oder als Issue vermerkt; ein gemeinsames Collection ist für zwei kleine Rollen zu schwer.
+
+
 
 ---
 

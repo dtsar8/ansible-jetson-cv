@@ -1,0 +1,16 @@
+---
+- name: Update apt cache
+  ansible.builtin.apt:
+    update_cache: true
+  changed_when: false
+
+- name: Install Docker
+  ansible.builtin.apt:
+    name: "{{ docker_nvidia_packages }}"
+    state: present
+
+- name: Install NVIDIA container toolkit when available for this JetPack
+  ansible.builtin.apt:
+    name: "{{ docker_nvidia_toolkit_package }}"
+    state: present
+  when: jetson_detected | default(false) | bool

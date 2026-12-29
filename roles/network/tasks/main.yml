@@ -1,0 +1,12 @@
+---
+- name: Ensure netplan directory exists
+  ansible.builtin.file:
+    path: /etc/netplan
+    state: directory
+    mode: "0700"
+
+- name: Render netplan config (DHCP or static by network_net_mode)
+  ansible.builtin.template:
+    src: netplan.yaml.j2
+    dest: /etc/netplan/99-jetson.yaml
+    mode: "0600"

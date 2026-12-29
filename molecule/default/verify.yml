@@ -1,0 +1,19 @@
+---
+- name: Verify generic Jetson roles
+  hosts: all
+  become: true
+  tasks:
+    - name: Slurp rendered configs
+      ansible.builtin.slurp:
+        src: "{{ item }}"
+      loop:
+        - /etc/netplan/99-jetson.yaml
+        - /etc/systemd/system/node_exporter.service
+      register: slurped
+
+    - name: Netplan static rendering is correct
+      ansible.builtin.assert:
+        that:
+          - "'dhcp4: false' in (slurped.results[0].content | b64decode)"
+          - "'192.0.2.21/24' in (slurped.results[0].content | b64decode)"
+          - "(slurped.results[1].content | b64decode) | length > 0"

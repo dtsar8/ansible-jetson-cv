@@ -1,0 +1,24 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  lint-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: make lint syntax
+  molecule:
+    runs-on: ubuntu-latest
+    needs: lint-syntax
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # ansible==9.13.0 bundles community.docker/ansible.posix collections,
+      # so molecule-docker does not depend on Galaxy API availability.
+      - run: pip install 'molecule==24.9.0' 'molecule-docker==2.1.0' 'ansible==9.13.0'
+      - run: make molecule

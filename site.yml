@@ -1,0 +1,10 @@
+---
+- name: Jetson CV node configuration
+  hosts: jetson_nodes
+  become: true
+  roles:
+    - jetson_detect
+    - network
+    - docker_nvidia
+    - cv_stack
+    - monitoring

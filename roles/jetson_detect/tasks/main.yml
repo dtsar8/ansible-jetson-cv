@@ -1,0 +1,20 @@
+---
+- name: Read L4T release file when present
+  ansible.builtin.slurp:
+    src: "{{ jetson_detect_release_file }}"
+  register: _release
+  failed_when: false
+  changed_when: false
+
+- name: Parse L4T major version
+  ansible.builtin.set_fact:
+    jetson_detected: "{{ _release.content is defined }}"
+    jetson_l4t_major: >-
+      {{ ((_release.content | default('', true) | b64decode) | regex_findall('# R([0-9]+)') | first | default('', true)) }}
+
+- name: Assert expected JetPack generation when configured
+  ansible.builtin.assert:
+    that:
+      - jetson_l4t_major == jetson_detect_expected_major
+    fail_msg: "L4T major {{ jetson_l4t_major }} != expected {{ jetson_detect_expected_major }}"
+  when: jetson_detect_expected_major | length > 0

@@ -1,0 +1,5 @@
+ansible-core==2.17.7
+molecule==24.9.0
+molecule-docker==2.1.0
+ansible-lint==24.9.2
+yamllint>=1.35

@@ -1,0 +1,3 @@
+---
+docker_nvidia_packages: [docker.io]
+docker_nvidia_toolkit_package: nvidia-container-toolkit

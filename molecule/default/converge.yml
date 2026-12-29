@@ -1,0 +1,19 @@
+---
+- name: Converge generic Jetson roles (hardware-bound roles excluded)
+  hosts: all
+  become: true
+  vars:
+    jetson_detect_release_file: /tmp/nv_tegra_release.fixture
+    jetson_detect_expected_major: '36'
+    network_net_mode: static
+  pre_tasks:
+    - name: Install L4T release fixture
+      ansible.builtin.copy:
+        dest: "{{ jetson_detect_release_file }}"
+        content: |
+          # R36 (release), REVISION: 4.4, GCID: 0, BOARD: generic, EABI: aarch64
+        mode: "0644"
+  roles:
+    - jetson_detect
+    - network
+    - monitoring
