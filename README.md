@@ -1,6 +1,6 @@
 # ansible-jetson-cv
 
-Status: Rollen und Molecule (generische Rollen) umgesetzt; hardwaregebundene Rollen lint-/syntax-geprüft, Live-Verifikation auf der JP6-Platine ausstehend.
+Status: Rollen und Molecule (generische Rollen) umgesetzt und CI-geprüft (GitHub Actions Run 52551938921, lokales GitLab Pipeline 11 auf Jetson — jeweils lint-syntax + molecule success); hardwaregebundene Rollen zusätzlich live auf der JP6-Platine zu verifizieren.
 
 Ansible-Profil für Jetson Orin Nano unter JP5/JP6: Netzwerk (DHCP/statisch), Docker + NVIDIA-Runtime, CV-Stack (OpenCV, gepinnte ONNX Runtime), GPU-Smoke-Test.
 
